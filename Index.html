@@ -1,0 +1,265 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#635bff">
+<title>FileCraft - Free Online File Tools</title>
+<meta name="description" content="Free online tools to convert images to PDF, merge PDFs, compress images and convert JPG to PNG. No signup required.">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
+<script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f8fc;color:#182033;font-family:Arial,sans-serif}
+header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
+.logo{font-size:25px;font-weight:800;color:#635bff}
+.logo span{color:#172033}
+nav a{margin-left:20px;color:#555;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:65px 15px 40px}
+.hero h1{font-size:38px;margin:0 0 15px}
+.hero p{color:#707789;font-size:16px;line-height:1.6}
+.tag{color:#635bff;font-size:13px;font-weight:bold}
+.container{max-width:1000px;margin:auto;padding:15px 20px 60px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
+.card{background:white;border:1px solid #e9eaf2;border-radius:15px;padding:25px 20px;cursor:pointer;transition:.2s}
+.card:hover{transform:translateY(-4px);border-color:#635bff;box-shadow:0 8px 25px #0000000c}
+.icon{font-size:32px;margin-bottom:14px}
+.card h3{margin:0 0 9px;font-size:17px}
+.card p{color:#788093;font-size:13px;line-height:1.5}
+.card button,.action{background:#635bff;color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}
+.card button{width:100%;margin-top:10px}
+.toolbox{display:none;background:white;border:1px solid #e8e9f0;border-radius:15px;padding:25px;margin-top:25px}
+.toolbox h2{margin-top:0}
+.upload{border:2px dashed #c8c9dc;padding:35px 12px;text-align:center;border-radius:12px;background:#fafaff}
+input[type=file]{max-width:100%;margin:15px 0}
+.action{margin-top:15px}
+.action:disabled{opacity:.5}
+#status{margin-top:15px;color:#635bff;font-size:14px}
+footer{text-align:center;padding:25px;background:white;color:#777;font-size:13px}
+footer a{color:#635bff;text-decoration:none}
+.small{font-size:12px;color:#8990a0}
+@media(max-width:600px){.hero h1{font-size:29px}nav a{margin-left:9px;font-size:12px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">File<span>Craft</span></div>
+<nav>
+<a href="#tools">Tools</a>
+<a href="#about">About</a>
+</nav>
+</header>
+
+<section class="hero">
+<div class="tag">FREE ONLINE FILE TOOLS</div>
+<h1>All your file tools.<br>One simple place.</h1>
+<p>Convert, compress and manage your files in seconds.<br>No signup. No complicated steps.</p>
+</section>
+
+<main class="container" id="tools">
+<div class="grid">
+
+<div class="card" onclick="openTool('imagepdf')">
+<div class="icon">🖼️</div>
+<h3>Image to PDF</h3>
+<p>Convert multiple images into one PDF document.</p>
+<button>Use Tool →</button>
+</div>
+
+<div class="card" onclick="openTool('merge')">
+<div class="icon">📑</div>
+<h3>Merge PDF</h3>
+<p>Combine multiple PDF documents into one.</p>
+<button>Use Tool →</button>
+</div>
+
+<div class="card" onclick="openTool('compress')">
+<div class="icon">📦</div>
+<h3>Optimize PDF</h3>
+<p>Re-save PDF files with basic PDF optimization.</p>
+<button>Use Tool →</button>
+</div>
+
+<div class="card" onclick="openTool('imagecompress')">
+<div class="icon">📸</div>
+<h3>Compress Image</h3>
+<p>Reduce image size and download smaller images.</p>
+<button>Use Tool →</button>
+</div>
+
+<div class="card" onclick="openTool('convert')">
+<div class="icon">🔄</div>
+<h3>JPG to PNG</h3>
+<p>Convert your JPG images into PNG format.</p>
+<button>Use Tool →</button>
+</div>
+
+</div>
+
+<div class="toolbox" id="toolbox">
+<h2 id="tooltitle">Select a tool</h2>
+<p id="tooldesc" class="small"></p>
+<div class="upload">
+<p>Choose your files below</p>
+<input type="file" id="files" multiple>
+</div>
+<div id="qualitybox" style="display:none;margin-top:15px">
+<label>Image quality: <span id="qvalue">70%</span></label>
+<input id="quality" type="range" min="10" max="95" value="70" style="width:100%">
+</div>
+<button class="action" id="process">Process Files</button>
+<div id="status"></div>
+</div>
+
+<section id="about" style="text-align:center;padding:55px 10px 10px">
+<h2>Simple tools for everyday work.</h2>
+<p style="color:#788093;line-height:1.7">FileCraft helps you manage documents and images online, without creating an account.</p>
+</section>
+</main>
+
+<footer>
+<p>© 2026 FileCraft. All rights reserved.</p>
+<p>Free online file tools | <a href="mailto:YOUR_EMAIL@example.com">Contact</a></p>
+<p class="small">Files are processed in your browser. Avoid uploading sensitive documents on shared devices.</p>
+</footer>
+
+<script>
+let currentTool='';
+const files=document.getElementById('files');
+const status=document.getElementById('status');
+const processBtn=document.getElementById('process');
+
+const toolInfo={
+imagepdf:['Image to PDF','Choose JPG or PNG images to create one PDF.','image/*',true],
+merge:['Merge PDF','Select two or more PDF documents.','application/pdf',false],
+compress:['Optimize PDF','Re-save a PDF document. Size reduction is not guaranteed.','application/pdf',false],
+imagecompress:['Compress Image','Reduce image file size by adjusting quality.','image/*',true],
+convert:['JPG to PNG','Choose JPG images to convert into PNG.','image/jpeg',false]
+};
+
+function openTool(tool){
+currentTool=tool;
+let info=toolInfo[tool];
+document.getElementById('tooltitle').textContent=info[0];
+document.getElementById('tooldesc').textContent=info[1];
+files.accept=info[2];
+files.value='';
+files.multiple=['imagepdf','merge','imagecompress','convert'].includes(tool);
+document.getElementById('qualitybox').style.display=tool==='imagecompress'?'block':'none';
+status.textContent='';
+document.getElementById('toolbox').style.display='block';
+document.getElementById('toolbox').scrollIntoView({behavior:'smooth'});
+}
+
+document.getElementById('quality').oninput=function(){
+document.getElementById('qvalue').textContent=this.value+'%';
+};
+
+function download(data,name,type){
+const blob=new Blob([data],{type});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download=name;a.click();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+
+function readFile(file){
+return new Promise((resolve,reject)=>{
+const reader=new FileReader();
+reader.onload=()=>resolve(reader.result);
+reader.onerror=reject;
+reader.readAsArrayBuffer(file);
+});
+}
+
+function loadImage(file){
+return new Promise((resolve,reject)=>{
+const img=new Image();
+const url=URL.createObjectURL(file);
+img.onload=()=>{URL.revokeObjectURL(url);resolve(img)};
+img.onerror=reject;
+img.src=url;
+});
+}
+
+processBtn.onclick=async()=>{
+const selected=Array.from(files.files);
+if(!selected.length){status.textContent='Please select a file first.';return;}
+
+processBtn.disabled=true;
+status.textContent='Processing...';
+
+try{
+if(currentTool==='imagepdf'){
+const {jsPDF}=window.jspdf;
+const pdf=new jsPDF();
+for(let i=0;i<selected.length;i++){
+const img=await loadImage(selected[i]);
+const canvas=document.createElement('canvas');
+canvas.width=img.width;canvas.height=img.height;
+canvas.getContext('2d').drawImage(img,0,0);
+const data=canvas.toDataURL('image/jpeg',0.92);
+const props=pdf.getImageProperties(data);
+const w=210,h=297;
+const ratio=Math.min(w/props.width,h/props.height);
+const iw=props.width*ratio,ih=props.height*ratio;
+if(i>0)pdf.addPage();
+pdf.addImage(data,'JPEG',(w-iw)/2,(h-ih)/2,iw,ih);
+}
+pdf.save('FileCraft-Images.pdf');
+}
+
+else if(currentTool==='merge'){
+if(selected.length<2)throw Error('Select at least two PDF files.');
+const merged=await PDFLib.PDFDocument.create();
+for(const file of selected){
+const doc=await PDFLib.PDFDocument.load(await readFile(file));
+const pages=await merged.copyPages(doc,doc.getPageIndices());
+pages.forEach(p=>merged.addPage(p));
+}
+download(await merged.save(),'FileCraft-Merged.pdf','application/pdf');
+}
+
+else if(currentTool==='compress'){
+const doc=await PDFLib.PDFDocument.load(await readFile(selected[0]));
+const result=await doc.save({useObjectStreams:true});
+download(result,'FileCraft-Optimized.pdf','application/pdf');
+status.textContent='PDF re-saved. Actual size reduction may vary.';
+}
+
+else if(currentTool==='imagecompress'){
+const quality=Number(document.getElementById('quality').value)/100;
+for(let i=0;i<selected.length;i++){
+const img=await loadImage(selected[i]);
+const canvas=document.createElement('canvas');
+canvas.width=img.width;canvas.height=img.height;
+canvas.getContext('2d').drawImage(img,0,0);
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
+if(!blob)throw Error('Image conversion failed.');
+download(await blob.arrayBuffer(),'Compressed-'+selected[i].name.replace(/\.[^.]+$/,'')+'.jpg','image/jpeg');
+}
+}
+
+else if(currentTool==='convert'){
+for(const file of selected){
+const img=await loadImage(file);
+const canvas=document.createElement('canvas');
+canvas.width=img.width;canvas.height=img.height;
+canvas.getContext('2d').drawImage(img,0,0);
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
+if(!blob)throw Error('Image conversion failed.');
+download(await blob.arrayBuffer(),file.name.replace(/\.[^.]+$/,'')+'.png','image/png');
+}
+}
+status.textContent='Done! Your download should start automatically.';
+}catch(e){
+status.textContent='Error: '+(e.message||'Please try again.');
+}finally{
+processBtn.disabled=false;
+}
+};
+</script>
+</body>
+</html>
