@@ -269,21 +269,55 @@ processBtn.disabled=true;
 status.textContent='Processing your files...';
 
 try{
+
 if(current==='imagepdf'){
 const {jsPDF}=window.jspdf;
 const pdf=new jsPDF();
+
 for(let i=0;i<selected.length;i++){
 const img=await loadImage(selected[i]);
+
+const maxSize=2400;
+const scale=Math.min(1,maxSize/Math.max(img.width,img.height));
+
 const canvas=document.createElement('canvas');
-canvas.width=img.width;canvas.height=img.height;
-canvas.getContext('2d').drawImage(img,0,0);
-const data=canvas.toDataURL('image/jpeg',0.92);
+canvas.width=Math.round(img.width*scale);
+canvas.height=Math.round(img.height*scale);
+
+const ctx=canvas.getContext('2d');
+if(!ctx) throw Error('Unable to process image.');
+
+ctx.fillStyle='#ffffff';
+ctx.fillRect(0,0,canvas.width,canvas.height);
+ctx.drawImage(img,0,0,canvas.width,canvas.height);
+
+const data=canvas.toDataURL('image/jpeg',0.85);
+
 const props=pdf.getImageProperties(data);
-const ratio=Math.min(210/props.width,297/props.height);
-const w=props.width*ratio,h=props.height*ratio;
-if(i>0)pdf.addPage();
-pdf.addImage(data,'JPEG',(210-w)/2,(297-h)/2,w,h);
+const pageWidth=210;
+const pageHeight=297;
+
+const ratio=Math.min(
+pageWidth/props.width,
+pageHeight/props.height
+);
+
+const w=props.width*ratio;
+const h=props.height*ratio;
+
+if(i>0) pdf.addPage();
+
+pdf.addImage(
+data,'JPEG',
+(pageWidth-w)/2,
+(pageHeight-h)/2,
+w,h
+);
+
+canvas.width=1;
+canvas.height=1;
 }
+
 pdf.save('FileCraft-Images.pdf');
 }
 
