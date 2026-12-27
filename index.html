@@ -3,49 +3,75 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#635bff">
-<title>FileCraft - Free Online File Tools</title>
-<meta name="description" content="Free online tools to convert images to PDF, merge PDFs, compress images and convert JPG to PNG. No signup required.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#ffffff">
+<title>FileCraft - Free Online PDF & File Tools</title>
+<meta name="description" content="Convert, compress, merge and manage PDF and image files online for free. No sign-up required.">
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.2/jspdf.umd.min.js"></script>
 <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#f7f8fc;color:#182033;font-family:Arial,sans-serif}
-header{background:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #eee}
-.logo{font-size:25px;font-weight:800;color:#635bff}
-.logo span{color:#172033}
+body{margin:0;background:#f7f8fc;color:#20243a;font-family:Arial,sans-serif}
+header{background:white;border-bottom:1px solid #eee;padding:17px 6%;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:10}
+.logo{font-size:25px;font-weight:800;color:#6955ed;letter-spacing:-1px}
+.logo span{color:#20243a}
 nav a{margin-left:20px;color:#555;text-decoration:none;font-size:14px}
-.hero{text-align:center;padding:65px 15px 40px}
-.hero h1{font-size:38px;margin:0 0 15px}
-.hero p{color:#707789;font-size:16px;line-height:1.6}
-.tag{color:#635bff;font-size:13px;font-weight:bold}
-.container{max-width:1000px;margin:auto;padding:15px 20px 60px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px}
-.card{background:white;border:1px solid #e9eaf2;border-radius:15px;padding:25px 20px;cursor:pointer;transition:.2s}
-.card:hover{transform:translateY(-4px);border-color:#635bff;box-shadow:0 8px 25px #0000000c}
-.icon{font-size:32px;margin-bottom:14px}
-.card h3{margin:0 0 9px;font-size:17px}
-.card p{color:#788093;font-size:13px;line-height:1.5}
-.card button,.action{background:#635bff;color:white;border:0;border-radius:8px;padding:12px 18px;font-weight:bold;cursor:pointer}
-.card button{width:100%;margin-top:10px}
-.toolbox{display:none;background:white;border:1px solid #e8e9f0;border-radius:15px;padding:25px;margin-top:25px}
-.toolbox h2{margin-top:0}
-.upload{border:2px dashed #c8c9dc;padding:35px 12px;text-align:center;border-radius:12px;background:#fafaff}
-input[type=file]{max-width:100%;margin:15px 0}
-.action{margin-top:15px}
+.hero{text-align:center;padding:65px 15px 45px;background:linear-gradient(180deg,#fff,#f7f8fc)}
+.tag{background:#eeeaff;color:#6955ed;padding:8px 14px;border-radius:30px;font-size:12px;font-weight:bold;display:inline-block}
+.hero h1{font-size:43px;line-height:1.15;letter-spacing:-1.5px;margin:22px 0 14px}
+.hero h1 span{color:#6955ed}
+.hero p{color:#74798a;line-height:1.7;font-size:15px}
+.search{max-width:470px;margin:25px auto 0;display:flex;background:white;border:1px solid #e6e6ef;border-radius:12px;padding:6px}
+.search input{border:0;outline:0;flex:1;padding:12px;font-size:14px;min-width:0}
+.search button{border:0;background:#6955ed;color:white;border-radius:8px;padding:0 17px}
+.container{max-width:1100px;margin:auto;padding:35px 20px 60px}
+.section-title{font-size:25px;margin:0 0 8px}
+.section-sub{color:#85899a;font-size:14px;margin-bottom:25px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(205px,1fr));gap:17px}
+.card{background:white;border:1px solid #ebebf2;border-radius:15px;padding:22px;transition:.2s;cursor:pointer}
+.card:hover{transform:translateY(-4px);border-color:#bcb1ff;box-shadow:0 10px 30px #26204a0c}
+.icon{width:48px;height:48px;border-radius:12px;background:#f0edff;display:grid;place-items:center;font-size:25px;margin-bottom:16px}
+.card h3{font-size:16px;margin:0 0 9px}
+.card p{font-size:13px;color:#85899a;line-height:1.5;min-height:38px}
+.card button{width:100%;border:0;background:#f0edff;color:#6955ed;padding:11px;border-radius:8px;font-weight:bold;cursor:pointer}
+.card button:hover{background:#6955ed;color:white}
+.badge{font-size:10px;background:#e9f8ef;color:#23834c;padding:4px 7px;border-radius:5px;margin-left:5px}
+#toolbox{display:none;background:white;border:1px solid #e8e8f0;border-radius:16px;padding:24px;margin-top:30px}
+#toolbox h2{margin:0 0 8px}
+.upload{border:2px dashed #c9c3eb;background:#faf9ff;border-radius:13px;padding:30px 12px;text-align:center;margin-top:20px}
+.upload .big{font-size:35px}
+input[type=file]{display:block;margin:18px auto;max-width:100%}
+input[type=text],input[type=number]{padding:12px;border:1px solid #ddd;border-radius:8px;max-width:100%}
+.action{background:#6955ed;color:white;border:0;border-radius:9px;padding:13px 23px;font-weight:bold;margin-top:16px;cursor:pointer}
 .action:disabled{opacity:.5}
-#status{margin-top:15px;color:#635bff;font-size:14px}
-footer{text-align:center;padding:25px;background:white;color:#777;font-size:13px}
-footer a{color:#635bff;text-decoration:none}
-.small{font-size:12px;color:#8990a0}
-@media(max-width:600px){.hero h1{font-size:29px}nav a{margin-left:9px;font-size:12px}}
+#status{margin-top:16px;font-size:14px;color:#6955ed;overflow-wrap:anywhere}
+#preview{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+#preview img{width:75px;height:75px;object-fit:cover;border-radius:8px}
+.close{float:right;background:#eee;border:0;border-radius:6px;padding:7px 12px}
+.info{background:white;border:1px solid #eee;border-radius:14px;padding:23px;margin-top:35px;line-height:1.7}
+footer{background:#fff;border-top:1px solid #eee;padding:35px 20px;text-align:center;color:#777;font-size:13px;line-height:2}
+footer a{color:#6955ed;text-decoration:none;margin:0 8px}
+.small{color:#888;font-size:12px}
+@media(max-width:600px){
+.hero{padding:48px 15px 35px}
+.hero h1{font-size:34px}
+nav a{margin-left:10px;font-size:12px}
+.container{padding:28px 14px 45px}
+.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{padding:15px}
+.card p{font-size:12px}
+.card h3{font-size:14px}
+.icon{width:42px;height:42px;font-size:22px}
+}
 </style>
 </head>
-<body>
 
+<body>
 <header>
-<div class="logo">File<span>Craft</span></div>
+<div class="logo">File<span>Craft.</span></div>
 <nav>
 <a href="#tools">Tools</a>
 <a href="#about">About</a>
@@ -53,124 +79,176 @@ footer a{color:#635bff;text-decoration:none}
 </header>
 
 <section class="hero">
-<div class="tag">FREE ONLINE FILE TOOLS</div>
-<h1>All your file tools.<br>One simple place.</h1>
-<p>Convert, compress and manage your files in seconds.<br>No signup. No complicated steps.</p>
+<div class="tag">✦ FREE ONLINE FILE TOOLS</div>
+<h1>Everything you need.<br><span>One simple place.</span></h1>
+<p>Convert, compress, merge and manage your files.<br>Free to use. No registration required.</p>
+<div class="search">
+<input id="search" type="text" placeholder="Search for a tool..." oninput="filterTools()">
+<button onclick="filterTools()">Search</button>
+</div>
 </section>
 
 <main class="container" id="tools">
-<div class="grid">
+<h2 class="section-title">All PDF & Image Tools</h2>
+<p class="section-sub">Choose a tool to get started.</p>
 
-<div class="card" onclick="openTool('imagepdf')">
-<div class="icon">🖼️</div>
-<h3>Image to PDF</h3>
-<p>Convert multiple images into one PDF document.</p>
-<button>Use Tool →</button>
+<div class="grid" id="toolgrid">
+
+<div class="card" data-name="image to pdf" onclick="openTool('imagepdf')">
+<div class="icon">🖼️</div><h3>Image to PDF</h3>
+<p>Convert multiple images into one PDF.</p><button>Open tool →</button>
 </div>
 
-<div class="card" onclick="openTool('merge')">
-<div class="icon">📑</div>
-<h3>Merge PDF</h3>
-<p>Combine multiple PDF documents into one.</p>
-<button>Use Tool →</button>
+<div class="card" data-name="merge pdf" onclick="openTool('merge')">
+<div class="icon">📑</div><h3>Merge PDF</h3>
+<p>Combine multiple PDF documents.</p><button>Open tool →</button>
 </div>
 
-<div class="card" onclick="openTool('compress')">
-<div class="icon">📦</div>
-<h3>Optimize PDF</h3>
-<p>Re-save PDF files with basic PDF optimization.</p>
-<button>Use Tool →</button>
+<div class="card" data-name="split pdf" onclick="openTool('split')">
+<div class="icon">✂️</div><h3>Split PDF</h3>
+<p>Extract selected pages into a new PDF.</p><button>Open tool →</button>
 </div>
 
-<div class="card" onclick="openTool('imagecompress')">
-<div class="icon">📸</div>
-<h3>Compress Image</h3>
-<p>Reduce image size and download smaller images.</p>
-<button>Use Tool →</button>
+<div class="card" data-name="pdf to jpg" onclick="openTool('pdfjpg')">
+<div class="icon">📷</div><h3>PDF to JPG</h3>
+<p>Convert PDF pages into JPG images.</p><button>Open tool →</button>
 </div>
 
-<div class="card" onclick="openTool('convert')">
-<div class="icon">🔄</div>
-<h3>JPG to PNG</h3>
-<p>Convert your JPG images into PNG format.</p>
-<button>Use Tool →</button>
+<div class="card" data-name="compress image" onclick="openTool('compressimage')">
+<div class="icon">📦</div><h3>Compress Image</h3>
+<p>Reduce image file size with adjustable quality.</p><button>Open tool →</button>
+</div>
+
+<div class="card" data-name="jpg to png" onclick="openTool('jpgpng')">
+<div class="icon">🔄</div><h3>JPG to PNG</h3>
+<p>Convert JPG images into PNG format.</p><button>Open tool →</button>
+</div>
+
+<div class="card" data-name="optimize pdf compress" onclick="openTool('optimize')">
+<div class="icon">📄</div><h3>Optimize PDF</h3>
+<p>Re-save PDF files with basic optimization.</p><button>Open tool →</button>
 </div>
 
 </div>
 
-<div class="toolbox" id="toolbox">
+<div id="toolbox">
+<button class="close" onclick="closeTool()">✕ Close</button>
 <h2 id="tooltitle">Select a tool</h2>
 <p id="tooldesc" class="small"></p>
 <div class="upload">
-<p>Choose your files below</p>
-<input type="file" id="files" multiple>
+<div class="big">📁</div>
+<strong>Choose your files</strong>
+<p class="small">Files are processed in your browser.</p>
+<input id="files" type="file" multiple>
+<div id="preview"></div>
 </div>
-<div id="qualitybox" style="display:none;margin-top:15px">
+
+<div id="extra" style="display:none;margin-top:15px">
+<label for="pages">Pages to extract (example: 1-3,5):</label><br>
+<input id="pages" type="text" placeholder="1-3,5">
+</div>
+
+<div id="qualitybox" style="display:none;margin-top:20px">
 <label>Image quality: <span id="qvalue">70%</span></label>
 <input id="quality" type="range" min="10" max="95" value="70" style="width:100%">
 </div>
+
 <button class="action" id="process">Process Files</button>
 <div id="status"></div>
 </div>
 
-<section id="about" style="text-align:center;padding:55px 10px 10px">
-<h2>Simple tools for everyday work.</h2>
-<p style="color:#788093;line-height:1.7">FileCraft helps you manage documents and images online, without creating an account.</p>
+<section class="info" id="about">
+<h2>Why choose FileCraft?</h2>
+<p>FileCraft brings everyday document and image tools together in one simple place. No account creation or software installation is required.</p>
+<p><strong>Privacy:</strong> File processing takes place in your browser using the tools on this page. External library scripts are loaded to provide functionality. Do not use a shared device for sensitive documents.</p>
 </section>
 </main>
 
 <footer>
+<strong>FileCraft.</strong><br>
+Free online file tools for everyone.
+<br>
+<a href="#tools">Tools</a>
+<a href="privacy.html">Privacy Policy</a>
+<a href="contact.html">Contact</a>
 <p>© 2026 FileCraft. All rights reserved.</p>
-<p>Free online file tools | <a href="mailto:YOUR_EMAIL@example.com">Contact</a></p>
-<p class="small">Files are processed in your browser. Avoid uploading sensitive documents on shared devices.</p>
 </footer>
 
 <script>
-let currentTool='';
+pdfjsLib.GlobalWorkerOptions.workerSrc =
+'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+
+let current='';
 const files=document.getElementById('files');
 const status=document.getElementById('status');
 const processBtn=document.getElementById('process');
 
-const toolInfo={
-imagepdf:['Image to PDF','Choose JPG or PNG images to create one PDF.','image/*',true],
-merge:['Merge PDF','Select two or more PDF documents.','application/pdf',false],
-compress:['Optimize PDF','Re-save a PDF document. Size reduction is not guaranteed.','application/pdf',false],
-imagecompress:['Compress Image','Reduce image file size by adjusting quality.','image/*',true],
-convert:['JPG to PNG','Choose JPG images to convert into PNG.','image/jpeg',false]
+const info={
+imagepdf:['Image to PDF','Select one or more JPG or PNG images.','image/*'],
+merge:['Merge PDF','Select two or more PDF files.','application/pdf'],
+split:['Split PDF','Select a PDF and enter the pages you want to extract.','application/pdf'],
+pdfjpg:['PDF to JPG','Select a PDF to convert its pages into JPG images.','application/pdf'],
+compressimage:['Compress Image','Select images and choose the quality level.','image/*'],
+jpgpng:['JPG to PNG','Select one or more JPG images.','image/jpeg'],
+optimize:['Optimize PDF','Re-save a PDF with basic optimization. Actual size reduction is not guaranteed.','application/pdf']
 };
 
-function openTool(tool){
-currentTool=tool;
-let info=toolInfo[tool];
-document.getElementById('tooltitle').textContent=info[0];
-document.getElementById('tooldesc').textContent=info[1];
-files.accept=info[2];
+function filterTools(){
+const q=document.getElementById('search').value.toLowerCase();
+document.querySelectorAll('.card').forEach(c=>{
+c.style.display=c.dataset.name.includes(q)?'block':'none';
+});
+}
+
+function openTool(t){
+current=t;
+document.getElementById('tooltitle').textContent=info[t][0];
+document.getElementById('tooldesc').textContent=info[t][1];
+files.accept=info[t][2];
 files.value='';
-files.multiple=['imagepdf','merge','imagecompress','convert'].includes(tool);
-document.getElementById('qualitybox').style.display=tool==='imagecompress'?'block':'none';
+files.multiple=['imagepdf','merge','compressimage','jpgpng'].includes(t);
+document.getElementById('extra').style.display=t==='split'?'block':'none';
+document.getElementById('qualitybox').style.display=t==='compressimage'?'block':'none';
+document.getElementById('preview').innerHTML='';
 status.textContent='';
 document.getElementById('toolbox').style.display='block';
 document.getElementById('toolbox').scrollIntoView({behavior:'smooth'});
 }
 
+function closeTool(){
+document.getElementById('toolbox').style.display='none';
+}
+
+files.onchange=async()=>{
+const preview=document.getElementById('preview');
+preview.innerHTML='';
+for(const f of Array.from(files.files)){
+if(f.type.startsWith('image/')){
+const img=document.createElement('img');
+img.src=URL.createObjectURL(f);
+preview.appendChild(img);
+}
+}
+};
+
 document.getElementById('quality').oninput=function(){
 document.getElementById('qvalue').textContent=this.value+'%';
 };
 
-function download(data,name,type){
-const blob=new Blob([data],{type});
+function download(blob,name){
 const url=URL.createObjectURL(blob);
 const a=document.createElement('a');
-a.href=url;a.download=name;a.click();
-setTimeout(()=>URL.revokeObjectURL(url),1000);
+a.href=url;a.download=name;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),3000);
 }
 
 function readFile(file){
 return new Promise((resolve,reject)=>{
-const reader=new FileReader();
-reader.onload=()=>resolve(reader.result);
-reader.onerror=reject;
-reader.readAsArrayBuffer(file);
+const r=new FileReader();
+r.onload=()=>resolve(r.result);
+r.onerror=reject;
+r.readAsArrayBuffer(file);
 });
 }
 
@@ -186,13 +264,12 @@ img.src=url;
 
 processBtn.onclick=async()=>{
 const selected=Array.from(files.files);
-if(!selected.length){status.textContent='Please select a file first.';return;}
-
+if(!selected.length){status.textContent='Please select your files first.';return;}
 processBtn.disabled=true;
-status.textContent='Processing...';
+status.textContent='Processing your files...';
 
 try{
-if(currentTool==='imagepdf'){
+if(current==='imagepdf'){
 const {jsPDF}=window.jspdf;
 const pdf=new jsPDF();
 for(let i=0;i<selected.length;i++){
@@ -202,60 +279,96 @@ canvas.width=img.width;canvas.height=img.height;
 canvas.getContext('2d').drawImage(img,0,0);
 const data=canvas.toDataURL('image/jpeg',0.92);
 const props=pdf.getImageProperties(data);
-const w=210,h=297;
-const ratio=Math.min(w/props.width,h/props.height);
-const iw=props.width*ratio,ih=props.height*ratio;
+const ratio=Math.min(210/props.width,297/props.height);
+const w=props.width*ratio,h=props.height*ratio;
 if(i>0)pdf.addPage();
-pdf.addImage(data,'JPEG',(w-iw)/2,(h-ih)/2,iw,ih);
+pdf.addImage(data,'JPEG',(210-w)/2,(297-h)/2,w,h);
 }
 pdf.save('FileCraft-Images.pdf');
 }
 
-else if(currentTool==='merge'){
-if(selected.length<2)throw Error('Select at least two PDF files.');
-const merged=await PDFLib.PDFDocument.create();
-for(const file of selected){
-const doc=await PDFLib.PDFDocument.load(await readFile(file));
-const pages=await merged.copyPages(doc,doc.getPageIndices());
-pages.forEach(p=>merged.addPage(p));
+else if(current==='merge'){
+if(selected.length<2)throw Error('Choose at least two PDF files.');
+const out=await PDFLib.PDFDocument.create();
+for(const f of selected){
+const doc=await PDFLib.PDFDocument.load(await readFile(f));
+const pages=await out.copyPages(doc,doc.getPageIndices());
+pages.forEach(p=>out.addPage(p));
 }
-download(await merged.save(),'FileCraft-Merged.pdf','application/pdf');
+download(new Blob([await out.save()],{type:'application/pdf'}),'FileCraft-Merged.pdf');
 }
 
-else if(currentTool==='compress'){
+else if(current==='split'){
 const doc=await PDFLib.PDFDocument.load(await readFile(selected[0]));
-const result=await doc.save({useObjectStreams:true});
-download(result,'FileCraft-Optimized.pdf','application/pdf');
-status.textContent='PDF re-saved. Actual size reduction may vary.';
+const input=document.getElementById('pages').value.trim();
+if(!input)throw Error('Enter the pages to extract.');
+const indexes=new Set();
+for(const part of input.split(',')){
+const range=part.trim().split('-').map(Number);
+if(range.some(n=>!Number.isInteger(n)||n<1||n>doc.getPageCount()))throw Error('Invalid page range. This PDF has '+doc.getPageCount()+' pages.');
+if(range.length===1)indexes.add(range[0]-1);
+else if(range.length===2&&range[0]<=range[1]){
+for(let n=range[0];n<=range[1];n++)indexes.add(n-1);
+}else throw Error('Use a range such as 1-3,5.');
+}
+const out=await PDFLib.PDFDocument.create();
+const pages=await out.copyPages(doc,[...indexes].sort((a,b)=>a-b));
+pages.forEach(p=>out.addPage(p));
+download(new Blob([await out.save()],{type:'application/pdf'}),'FileCraft-Split.pdf');
 }
 
-else if(currentTool==='imagecompress'){
-const quality=Number(document.getElementById('quality').value)/100;
+else if(current==='pdfjpg'){
 for(let i=0;i<selected.length;i++){
-const img=await loadImage(selected[i]);
+const data=await readFile(selected[i]);
+const pdf=await pdfjsLib.getDocument({data:new Uint8Array(data)}).promise;
+for(let n=1;n<=pdf.numPages;n++){
+status.textContent='Converting page '+n+' of '+pdf.numPages+'...';
+const page=await pdf.getPage(n);
+const viewport=page.getViewport({scale:1.5});
+const canvas=document.createElement('canvas');
+canvas.width=viewport.width;canvas.height=viewport.height;
+await page.render({canvasContext:canvas.getContext('2d'),viewport}).promise;
+const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',0.9));
+if(!blob)throw Error('Could not convert page '+n);
+download(blob,'FileCraft-Page-'+n+'.jpg');
+}
+}
+}
+
+else if(current==='compressimage'){
+const quality=Number(document.getElementById('quality').value)/100;
+for(const f of selected){
+const img=await loadImage(f);
 const canvas=document.createElement('canvas');
 canvas.width=img.width;canvas.height=img.height;
 canvas.getContext('2d').drawImage(img,0,0);
 const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/jpeg',quality));
-if(!blob)throw Error('Image conversion failed.');
-download(await blob.arrayBuffer(),'Compressed-'+selected[i].name.replace(/\.[^.]+$/,'')+'.jpg','image/jpeg');
+if(!blob)throw Error('Image compression failed.');
+download(blob,'Compressed-'+f.name.replace(/\.[^.]+$/,'')+'.jpg');
 }
 }
 
-else if(currentTool==='convert'){
-for(const file of selected){
-const img=await loadImage(file);
+else if(current==='jpgpng'){
+for(const f of selected){
+const img=await loadImage(f);
 const canvas=document.createElement('canvas');
 canvas.width=img.width;canvas.height=img.height;
 canvas.getContext('2d').drawImage(img,0,0);
 const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/png'));
 if(!blob)throw Error('Image conversion failed.');
-download(await blob.arrayBuffer(),file.name.replace(/\.[^.]+$/,'')+'.png','image/png');
+download(blob,f.name.replace(/\.[^.]+$/,'')+'.png');
 }
 }
-status.textContent='Done! Your download should start automatically.';
+
+else if(current==='optimize'){
+const doc=await PDFLib.PDFDocument.load(await readFile(selected[0]));
+const result=await doc.save({useObjectStreams:true});
+download(new Blob([result],{type:'application/pdf'}),'FileCraft-Optimized.pdf');
+}
+
+status.textContent='Finished! Check your downloads.';
 }catch(e){
-status.textContent='Error: '+(e.message||'Please try again.');
+status.textContent='Error: '+(e.message||'Something went wrong. Please try again.');
 }finally{
 processBtn.disabled=false;
 }
