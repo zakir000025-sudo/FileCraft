@@ -236,11 +236,17 @@ document.getElementById('qvalue').textContent=this.value+'%';
 };
 
 function download(blob,name){
-const url=URL.createObjectURL(blob);
-const a=document.createElement('a');
-a.href=url;a.download=name;
-document.body.appendChild(a);a.click();a.remove();
-setTimeout(()=>URL.revokeObjectURL(url),3000);
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;
+  a.download=name;
+  a.style.display='none';
+  document.body.appendChild(a);
+  a.click();
+  setTimeout(()=>{
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  },10000);
 }
 
 function readFile(file){
